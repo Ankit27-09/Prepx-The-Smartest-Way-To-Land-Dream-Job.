@@ -1,0 +1,444 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String          @id @default(auto()) @map("_id") @db.ObjectId
+  username      String
+  email         String         @unique
+  password      String?
+  emailVerified DateTime?
+  image         String?
+  accounts      Account[]
+  interviews    Interview[]
+  isResumeUploaded Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Account {
+  id                String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String  @db.ObjectId
+  provider          String
+  providerAccountId String  @unique
+  refresh_token     String? @db.String
+  access_token      String? @db.String
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.String
+  session_state     String?
+ 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+ 
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+ 
+  @@unique([provider, providerAccountId])
+}
+ 
+
+model EmailVerificationToken {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId 
+  userId           String   @unique @db.ObjectId
+  token            String   @unique
+  expireAt         DateTime
+  createdAt        DateTime @default(now())
+}
+
+model PasswordResetToken {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId 
+  userId           String   @unique @db.ObjectId
+  token            String   @unique
+  expireAt         DateTime
+  isUsed           Boolean  @default(false)
+  createdAt        DateTime @default(now())
+}
+
+// Course Models
+model Course {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  topic       String
+  authorId    String   @map("author_id") @db.ObjectId
+  isPublic    Boolean  @default(true) @map("is_public")
+  views       Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  chapters    CourseChapter[]
+  bookmarks   CourseBookmark[]
+  enrollments CourseEnrollment[]
+  tests       CourseTest[]
+
+  @@map("courses")
+}
+
+model CourseChapter {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  courseId    String   @map("course_id") @db.ObjectId
+  title       String
+  description String
+  content     String?
+  orderIndex  Int      @map("order_index")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  course   Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress ChapterProgress[]
+
+  @@map("course_chapters")
+}
+
+model CourseBookmark {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  courseId  String   @map("course_id") @db.ObjectId
+  userId    String   @map("user_id") @db.ObjectId
+  createdAt DateTime @default(now()) @map("created_at")
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, userId])
+  @@map("course_bookmarks")
+}
+
+model CourseEnrollment {
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  courseId     String    @map("course_id") @db.ObjectId
+  userId       String    @map("user_id") @db.ObjectId
+  enrolledAt   DateTime  @default(now()) @map("enrolled_at")
+  completedAt  DateTime? @map("completed_at")
+  isCompleted  Boolean   @default(false) @map("is_completed")
+  progressPercentage Int @default(0) @map("progress_percentage")
+  lastAccessedAt DateTime? @map("last_accessed_at")
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, userId])
+  @@map("course_enrollments")
+}
+
+model ChapterProgress {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  chapterId   String   @map("chapter_id") @db.ObjectId
+  userId      String   @map("user_id") @db.ObjectId
+  isCompleted Boolean  @default(false) @map("is_completed")
+  completedAt DateTime? @map("completed_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  chapter CourseChapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@unique([chapterId, userId])
+  @@map("chapter_progress")
+}
+
+model CourseTest {
+  id                 String    @id @default(auto()) @map("_id") @db.ObjectId
+  courseId           String    @map("course_id") @db.ObjectId
+  userId             String    @map("user_id") @db.ObjectId
+  questions          String
+  testInstructions   String    @map("test_instructions")
+  answers            String?
+  evaluationResults  String?   @map("evaluation_results")
+  timeLimit          Int       @map("time_limit") @default(180)
+  passingScore       Int       @map("passing_score") @default(80)
+  totalMarks         Int       @map("total_marks") @default(100)
+  marksObtained      Float?    @map("marks_obtained")
+  score              Int?
+  hasPassed          Boolean?  @map("has_passed")
+  status             String    @default("in_progress")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  submittedAt        DateTime? @map("submitted_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, userId, createdAt])
+  @@map("course_tests")
+}
+
+// Podcast
+
+
+model Podcast {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  description   String?
+  knowledgeBase String   @map("knowledge_base")
+  length        String   // "Short", "Medium", "Long"
+  script        String?
+  audioPath     String?  @map("audio_path")
+  videoPath     String?  @map("video_path")
+  status        String   @default("pending") // "pending", "processing", "completed", "error"
+  errorMessage  String?  @map("error_message")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("podcasts")
+}
+
+
+model Interview {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  jobRole     String
+  model       String
+  extraInfo   String?
+  isCompleted Boolean  @default(false)
+  isResultEvaluated Boolean @default(false)
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+    resumeUrl   String?
+}
+
+model InterviewResults {
+  id                String             @id @map("_id") @default(auto()) @db.ObjectId
+  interview_id       String            @unique
+  detailed_response  String?
+  structured_response StructuredResponse
+
+}
+
+type StructuredResponse {
+  technicalAssessment TechnicalAssessment
+  projectDiscussion   ProjectDiscussion
+  behavioralAssessment BehavioralAssessment
+  malpracticeFlags    MalpracticeFlag[]
+  overallScore        Int
+  finalRecommendation String
+}
+
+type TechnicalAssessment {
+  score     Int
+  feedback  String?
+  strengths String[]
+  weaknesses String[]
+  codeQuality Json?
+}
+
+
+type ProjectDiscussion {
+  score           Int
+  feedback        String?
+  insights        String[]
+  technicalDepth  String
+}
+
+type BehavioralAssessment {
+  score              Int
+  feedback           String?
+  communicationSkills String
+  problemSolving      String
+  teamwork            String
+}
+
+type MalpracticeFlag {
+  timestamp   String
+  type        String
+  description String
+}
+
+// ============================================================================
+// AI COURSE GENERATION MODELS
+// ============================================================================
+
+model AiCourse {
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId              String   @map("user_id") @db.ObjectId
+  title               String
+  description         String?
+  topic               String
+  level               String   @default("beginner") // beginner, intermediate, advanced, expert
+  goal                String
+  tone                String   @default("professional") // professional, casual, technical
+  targetAudience      String?  @map("target_audience")
+  prerequisites       String?
+  sectionCount        Int      @default(5) @map("section_count")
+  timeCommitment      Int      @default(30) @map("time_commitment")
+  currentSectionIndex Int      @default(0) @map("current_section_index")
+  completedSections   Int      @default(0) @map("completed_sections")
+  isComplete          Boolean  @default(false) @map("is_complete")
+  status              String   @default("draft") // draft, generating, active, completed, archived
+  startDate           DateTime? @map("start_date")
+  endDate             DateTime? @map("end_date")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  sections    AiCourseSection[]
+  files       AiCourseFile[]
+
+  @@map("ai_courses")
+}
+
+model AiCourseSection {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  courseId        String    @map("course_id") @db.ObjectId
+  sectionNumber   Int       @map("section_number")
+  title           String
+  isCompleted     Boolean   @default(false) @map("is_completed")
+  completedAt     DateTime? @map("completed_at")
+  previousContext String?   @map("previous_context")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  course             AiCourse             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  articlePages       AiArticlePage[]
+  flashcards         AiFlashcard[]
+  mindMaps           AiMindMap[]
+  mcqQuestions       AiMcqQuestion[]
+  trueFalseQuestions AiTrueFalseQuestion[]
+  fillUpQuestions    AiFillUpQuestion[]
+
+  @@map("ai_course_sections")
+}
+
+model AiArticlePage {
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
+  sectionId  String    @map("section_id") @db.ObjectId
+  pageNumber Int       @map("page_number")
+  pageTitle  String    @map("page_title")
+  content    String    // Markdown content
+  isRead     Boolean   @default(false) @map("is_read")
+  readAt     DateTime? @map("read_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  section AiCourseSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@map("ai_article_pages")
+}
+
+model AiFlashcard {
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  sectionId    String    @map("section_id") @db.ObjectId
+  front        String
+  back         String
+  difficulty   Int       @default(0) // 0-5 scale for spaced repetition
+  nextReviewAt DateTime? @map("next_review_at")
+  reviewCount  Int       @default(0) @map("review_count")
+  correctCount Int       @default(0) @map("correct_count")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  section AiCourseSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@map("ai_flashcards")
+}
+
+model AiMindMap {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  sectionId String   @map("section_id") @db.ObjectId
+  data      String   // JSON string of hierarchical mind map structure
+  createdAt DateTime @default(now()) @map("created_at")
+
+  section AiCourseSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@map("ai_mind_maps")
+}
+
+model AiMcqQuestion {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  sectionId   String    @map("section_id") @db.ObjectId
+  question    String
+  options     String    // JSON array of 4 options
+  answer      String
+  isAttempted Boolean   @default(false) @map("is_attempted")
+  isCorrect   Boolean?  @map("is_correct")
+  userAnswer  String?   @map("user_answer")
+  attemptedAt DateTime? @map("attempted_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  section AiCourseSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@map("ai_mcq_questions")
+}
+
+model AiTrueFalseQuestion {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  sectionId   String    @map("section_id") @db.ObjectId
+  question    String
+  answer      Boolean
+  explanation String
+  isAttempted Boolean   @default(false) @map("is_attempted")
+  isCorrect   Boolean?  @map("is_correct")
+  userAnswer  Boolean?  @map("user_answer")
+  attemptedAt DateTime? @map("attempted_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  section AiCourseSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@map("ai_true_false_questions")
+}
+
+model AiFillUpQuestion {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  sectionId   String    @map("section_id") @db.ObjectId
+  sentence    String    // Sentence with ______ for the blank
+  missingWord String    @map("missing_word")
+  isAttempted Boolean   @default(false) @map("is_attempted")
+  isCorrect   Boolean?  @map("is_correct")
+  userAnswer  String?   @map("user_answer")
+  attemptedAt DateTime? @map("attempted_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  section AiCourseSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@map("ai_fill_up_questions")
+}
+
+model AiCourseFile {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  courseId      String   @map("course_id") @db.ObjectId
+  filename      String
+  originalName  String   @map("original_name")
+  mimeType      String   @map("mime_type")
+  size          Int
+  path          String
+  isProcessed   Boolean  @default(false) @map("is_processed")
+  extractedText String?  @map("extracted_text")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  course AiCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("ai_course_files")
+}
+
+// ============================================================================
+// COLLABORATIVE NOTES MODELS
+// ============================================================================
+
+// Document for real-time collaborative editing with Yjs/Hocuspocus
+model Document {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String   @unique
+  data      Bytes    // Yjs document state (binary)
+  userId    String?  @map("user_id") @db.ObjectId
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([userId, updatedAt(sort: Desc)])
+  @@map("documents")
+}
+
+// Pending notes for pre-populating documents with AI-generated content
+model PendingNote {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  documentId String   @unique @map("document_id")
+  content    String
+  title      String
+  sourceType String   @map("source_type") // 'video', 'course', 'manual'
+  sourceId   String?  @map("source_id")
+  userId     String?  @map("user_id") @db.ObjectId
+  expiresAt  DateTime @default(now()) @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("pending_notes")
+}
