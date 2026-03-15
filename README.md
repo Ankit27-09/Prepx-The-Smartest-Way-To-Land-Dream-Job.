@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/a9f918aa-d2bf-4b05-adee-def7eb776435" />
+<img width="400" height="300" alt="image" src="examples\Screenshot 2026-03-14 191106.png" />
 
 
 ### Your Unfair Advantage in the Tech Job Market
@@ -12,7 +12,7 @@ Master live interviews, map complex career paths, and upskill faster with a real
 ---
 
 <!-- SCREENSHOT: Landing page hero section -->
-<img width="1900" height="862" alt="image" src="https://github.com/user-attachments/assets/953290a6-96a5-41c7-bc05-409fd5d38faf" />
+<img width="1900" height="862" alt="image" src="examples\Screenshot 2026-03-12 171805.png" />
 
 PrepX is a full-stack, AI-powered career preparation platform that combines **real-time voice/video AI agents**, **multi-agent career intelligence**, and **adaptive learning** into a single unified experience. It goes beyond typical mock interview apps by integrating live AI tutoring with 3D avatars, multi-stage career simulations powered by LangGraph agent workflows, intelligent ATS-connected job discovery, and AI-generated personalized courses - all backed by Google Gemini, Groq LLMs, and LiveKit WebRTC.
 
@@ -22,7 +22,10 @@ PrepX is a full-stack, AI-powered career preparation platform that combines **re
 ### 1. Real Time 3D AI Interview
 
 Practice via live video with an intelligent AI interviewer that adapts to your skill level. Get real-time feedback, proctoring analytics, and detailed performance breakdowns.
-<img width="1422" height="668" alt="image" src="https://github.com/user-attachments/assets/ffc64cb8-d433-4ef1-add0-443c57e1c035" />
+
+<img width="1422" height="668" alt="image" src="examples\Ai Interview.png" />
+<img width="1422" height="668" alt="image" src="examples\Screenshot 2026-03-14 192226.png" />
+<img width="1422" height="668" alt="image" src="examples\Screenshot 2026-03-13 003033.png" />
 
 
 **Interview Creation : 5-Step Wizard:**
@@ -49,7 +52,6 @@ Practice via live video with an intelligent AI interviewer that adapts to your s
 - **Performance Timeline** - Visual progression throughout the interview
 
 <!-- SCREENSHOT: Interview results page with radar chart and analytics -->
-> 📸 **Screenshot:** *Add a screenshot of the interview results analytics here*
 
 ---
 
@@ -57,8 +59,9 @@ Practice via live video with an intelligent AI interviewer that adapts to your s
 
 Connect with a real-time voice and video AI tutor powered by a 3D avatar. Share your screen, code along, and get instant multimodal educational assistance.
 
-<img width="1391" height="735" alt="image" src="https://github.com/user-attachments/assets/7dd09836-73b2-410a-96de-125931eabc8e" />
-<img width="989" height="611" alt="image" src="https://github.com/user-attachments/assets/783a7a7c-9ec1-4019-b752-483299d0cf83" />
+<img width="989" height="611" alt="image" src="examples\Ai tutor.png" />
+<img width="1391" height="735" alt="image" src="examples\AiTutorm.png">
+
 
 - **3D Avatar** - Photorealistic avatar powered by Bey SDK with real-time lip sync
 - **Voice Conversation** - Natural voice interaction via Google Gemini Realtime API with "Puck" voice synthesis
@@ -70,7 +73,6 @@ Connect with a real-time voice and video AI tutor powered by a 3D avatar. Share 
 - **Adaptive Teaching** - Explanations adapt to your level; errors are guided through step-by-step
 - **WebRTC** - Powered by LiveKit for low-latency real-time audio/video streaming
 
-
 ---
 
 ### 3. ATS Job Discovery
@@ -78,8 +80,8 @@ Connect with a real-time voice and video AI tutor powered by a 3D avatar. Share 
 Prepx uses a **8-Agent Pipeline** to scour the web, aggregate listings, normalize and deduplicate jobs, and score them against your resume.
 Get deep market analysis (salary trends, skill gaps) from Google Jobs, ATS Feeds and more.
 
-<img width="1837" height="871" alt="image" src="https://github.com/user-attachments/assets/c7a97ee5-054e-45be-a8e8-82a3ae4836cf" />
-<img width="1179" height="611" alt="image" src="https://github.com/user-attachments/assets/5226f3a6-42df-48b8-8c11-fbc322ba2689" />
+<img width="1837" height="871" alt="image" src="examples\Job Search.png">
+<img width="1179" height="611" alt="image" src="examples\Screenshot 2026-03-14 191936.png" />
 
 **Multi-Agent Pipeline:**
 ```
@@ -101,8 +103,8 @@ ResumeParser → IntentParser → QueryGenerator → DiscoveryAgent → Normaliz
 
 Transform static documents into interactive learning experiences. Upload PDFs and images, then chat directly with your documents using multi-modal RAG.
 
-<img width="1392" height="742" alt="image" src="https://github.com/user-attachments/assets/9a7ed957-e101-49a6-929a-df71e20b1ea0" />
-<img width="1298" height="739" alt="image" src="https://github.com/user-attachments/assets/63419665-1199-4ee6-80c0-9c57575595f6" />
+<img width="1298" height="739" alt="image" src="examples\PDF Chat.png" />
+<img width="1392" height="742" alt="image" src="examples\Screenshot 2026-03-12 030109.png"/>
 
 - **Multi-Format Upload** - Drag-and-drop PDFs and images with real-time processing feedback
 - **Text Extraction** - PyPDF + PyMuPDF for robust text and embedded image extraction
@@ -117,8 +119,10 @@ Transform static documents into interactive learning experiences. Upload PDFs an
 
 Generate fully customized courses tailored to your goals — with interactive articles, flashcards, mind maps, and multi-format quizzes.
 
-<!-- SCREENSHOT: Course generation page showing a generated course with sections -->
-> 📸 **Screenshot:** *Add a screenshot of a generated course overview here*
+<img width="1298" height="739" alt="image" src="examples\Course Ai.png" />
+
+<img width="1298" height="739" alt="image" src="examples\Screenshot 2026-03-14 192157.png" />
+
 
 - **Customizable** — Pick topic, difficulty level, learning goal, tone, and section count (up to 20)
 - **Rich Content** — Each section includes multi-page articles with markdown rendering
@@ -129,9 +133,6 @@ Generate fully customized courses tailored to your goals — with interactive ar
 - **Progress Tracking** — Per-section completion, article read status, quiz scores, and overall progress bars
 - **Powered by** — Google Gemini with structured JSON output and retry logic for reliable generation
 
-<!-- SCREENSHOT: Flashcard viewer or mind map view -->
-> 📸 **Screenshot:** *Add a screenshot of the flashcard viewer or mind map here*
-
 ---
 
 ### 🗺️ Career Path Simulator
@@ -139,7 +140,10 @@ Generate fully customized courses tailored to your goals — with interactive ar
 Visualize your future with a comprehensive multi-stage career simulation powered by a 9-node LangGraph agent workflow.
 
 <!-- SCREENSHOT: Career path dashboard showing simulation results -->
-> 📸 **Screenshot:** *Add a screenshot of the career simulation dashboard here*
+
+<img width="1298" height="739" alt="image" src="examples\Career Path Simulator.png" />
+<img width="1298" height="739" alt="image" src="examples\Screenshot 2026-03-13 003804.png" />
+
 
 **Two-Stage AI Pipeline:**
 
@@ -163,17 +167,16 @@ MarketScout → GapAnalyst → TimelineSimulator → FinancialAdvisor → RiskAs
 - **Interactive Dashboard** — Financial charts, risk matrices, and actionable roadmaps
 - **Resume Upload** — Auto-extract profile data from uploaded PDF resumes
 
-<!-- SCREENSHOT: Career fits result page with 3 career matches -->
-> 📸 **Screenshot:** *Add a screenshot of the career matches result here*
-
 ---
-
 
 ---
 
 ### 🎙️ Career Voice Counselor
 
 Real-time voice-based career counseling agent with MongoDB-backed context awareness.
+
+<img width="1298" height="739" alt="image" src="examples\Screenshot 2026-03-14 192257.png" />
+
 
 - **Voice Sessions** — 30-minute voice conversations powered by LiveKit + Gemini Realtime
 - **Context-Aware** — Fetches your career roadmap from MongoDB for personalized advice
